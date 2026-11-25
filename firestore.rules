@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.userId == userId
+        && request.resource.data.keys().hasOnly(['userId','name','email','phone','travelStyle','createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.phone is string
+        && request.resource.data.travelStyle is string
+        && request.resource.data.createdAt == request.time;
+      allow delete: if false;
+    }
+    match /chats/{chatId}/messages/{messageId} {
+      // Generated Auth uids contain no underscores. Exactly two ids form a chat.
+      function participant() {
+        let ids = chatId.split('_');
+        return signedIn() && ids.size() == 2 && ids[0] < ids[1]
+          && request.auth.uid in ids;
+      }
+      allow read: if participant();
+      allow create: if participant()
+        && request.resource.data.keys().hasOnly(['from','text','sentAt'])
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.sentAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

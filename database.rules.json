@@ -1,0 +1,16 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "status": {
+      "$id": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $id && newData.exists()",
+        ".validate": "newData.hasChildren(['state', 'lastSeen'])",
+        "state": {".validate": "newData.isString() && (newData.val() === 'online' || newData.val() === 'offline')"},
+        "lastSeen": {".validate": "newData.isNumber()"},
+        "$other": {".validate": false}
+      }
+    }
+  }
+}

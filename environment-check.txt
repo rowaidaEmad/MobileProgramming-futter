@@ -1,0 +1,35 @@
+[√] Flutter (Channel stable, 3.47.6, on Microsoft Windows [Version 10.0.26200.9974], locale en-US) [889ms]
+    • Flutter version 3.47.6 on channel stable at C:\Users\Eng.Rowaida\Documents\Codex\tools\flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 5fc346839b (8 weeks ago), 2026-09-30 15:02:49 -0700
+    • Engine revision 692136cb65
+    • Dart version 3.13.5
+    • DevTools version 2.60.0
+    • Feature flags: enable-web, no-enable-linux-desktop, enable-macos-desktop, no-enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-record-use, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+
+[√] Windows Version (Windows 11 or higher, 25H2, 2009) [4.0s]
+
+[√] Android toolchain - develop for Android devices (Android SDK version 36.0.0) [6.6s]
+    • Android SDK at C:\Users\Eng.Rowaida\Documents\Codex\tools\android-sdk
+    • Emulator version 37.2.12.0 (build_id 16428233) (CL:N/A)
+    • Platform android-36, build-tools 36.0.0
+    • ANDROID_HOME = C:\Users\Eng.Rowaida\Documents\Codex\tools\android-sdk
+    • ANDROID_SDK_ROOT = C:\Users\Eng.Rowaida\Documents\Codex\tools\android-sdk
+    • Java binary at: C:\Users\Eng.Rowaida\Documents\Codex\tools\android-studio\jbr\bin\java
+      This JDK is specified by the JAVA_HOME environment variable.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment (build 25.0.3+-15898627-b508.16)
+    • All Android licenses accepted.
+
+[√] Chrome - develop for the web [54ms]
+    • Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe
+
+[√] Connected device (3 available) [2.2s]
+    • sdk gphone64 x86 64 (mobile) • emulator-5554 • android-x64    • Android 16 (API 36) (emulator)
+    • Chrome (web)                 • chrome        • web-javascript • Google Chrome 158.0.8127.37
+    • Edge (web)                   • edge          • web-javascript • Microsoft Edge 158.0.4370.33
+
+[√] Network resources [1,795ms]
+    • All expected network resources are available.
+
+• No issues found!

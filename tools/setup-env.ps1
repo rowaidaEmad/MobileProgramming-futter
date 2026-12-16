@@ -5,6 +5,9 @@ $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
 $env:ANDROID_AVD_HOME = "$tools\avd"
 $env:ANDROID_USER_HOME = "$tools\android-user"
 $env:JAVA_HOME = "$tools\android-studio\jbr"
+if (!(Test-Path "$env:JAVA_HOME\bin\java.exe")) {
+    $env:JAVA_HOME = "$env:ProgramFiles\Android\Android Studio\jbr"
+}
 $env:PUB_CACHE = "$tools\pub-cache"
 $env:GRADLE_USER_HOME = "$tools\gradle-cache"
 $env:APPDATA = "$tools\appdata"

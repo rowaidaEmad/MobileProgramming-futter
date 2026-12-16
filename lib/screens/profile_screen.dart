@@ -1,3 +1,6 @@
+import '../widgets/dark_mode_tile.dart';
+import 'sensor_lab_screen.dart';
+
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -100,13 +103,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title: const Text('My Profile'),
         actions: [
           IconButton(
+            tooltip: 'Sensor Lab',
+            icon: const Icon(Icons.sensors),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SensorLabScreen()),
+            ),
+          ),
+          IconButton(
             tooltip: 'Sign out',
             onPressed: _busy ? null : _signOut,
             icon: const Icon(Icons.logout),
           ),
         ],
       ),
-      body: SafeArea(child: body),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const DarkModeTile(),
+            Expanded(child: body),
+          ],
+        ),
+      ),
     );
   }
 }

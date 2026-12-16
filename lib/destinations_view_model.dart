@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'db_helper.dart';
 import 'models/destination.dart';
@@ -9,12 +8,7 @@ import 'models/destination.dart';
 // Owns all the Directory's data and work. The screen only draws it
 // and forwards taps; every change ends with notifyListeners().
 class DestinationsViewModel extends ChangeNotifier {
-  // Task 2: favorites are saved on the device
-  final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
-  static const _favKey = 'favorite_destinations';
-
   List<Destination> destinations = [];
-  Set<String> favoriteNames = {};
   bool isLoading = true;
   String? errorMessage;
 
@@ -22,21 +16,9 @@ class DestinationsViewModel extends ChangeNotifier {
 
   // Called once from the screen's initState()
   Future<void> load() async {
-    try {
-      await loadFavorites();
-    } catch (e) {
-      debugPrint('Favorites load: $e');
-    }
     // Cache first, then the network: whichever has data shows it
     await loadCachedDestinations();
     await fetchDestinations();
-  }
-
-  // Task 2
-  Future<void> loadFavorites() async {
-    final saved = await _prefs.getStringList(_favKey) ?? [];
-    favoriteNames = saved.toSet();
-    notifyListeners();
   }
 
   // Task 4
@@ -83,25 +65,6 @@ class DestinationsViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
-
-  // Task 1 + Task 2
-  void toggleFavorite(String name) {
-    if (favoriteNames.contains(name)) {
-      favoriteNames.remove(name);
-    } else {
-      favoriteNames.add(name);
-    }
-    notifyListeners();
-    _prefs.setStringList(_favKey, favoriteNames.toList()).catchError((
-      Object error,
-    ) {
-      debugPrint('Favorites save: $error');
-    });
-  }
-
-  // Task 3: only the destinations the user saved
-  List<Destination> get savedDestinations =>
-      destinations.where((d) => favoriteNames.contains(d.name)).toList();
 
   // Like the mounted check: the user may leave before a fetch finishes
   @override

@@ -1,3 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:provider/provider.dart';
+
+import 'state/theme_controller.dart';
+import 'state/favorites_cubit.dart';
+
 import 'package:flutter/material.dart';
 
 import 'screens/start_screen.dart';
@@ -28,7 +34,17 @@ Future<void> main() async {
     FirebaseDatabase.instance.useDatabaseEmulator(host, 9000);
   }
   if (FirebaseAuth.instance.currentUser != null) await PresenceService.start();
-  runApp(const WanderlyApp());
+  runApp(withProviders(const WanderlyApp()));
+}
+
+Widget withProviders(Widget child) {
+  return MultiProvider(
+    providers: [
+      ChangeNotifierProvider(create: (_) => ThemeController()),
+      BlocProvider(lazy: false, create: (_) => FavoritesCubit()..load()),
+    ],
+    child: child,
+  );
 }
 
 // Task 1 + Task 2
@@ -66,18 +82,6 @@ class _WanderlyAppState extends State<WanderlyApp> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  ThemeMode _themeMode = ThemeMode.light;
-
-  void _toggleTheme() {
-    setState(() {
-      if (_themeMode == ThemeMode.light) {
-        _themeMode = ThemeMode.dark;
-      } else {
-        _themeMode = ThemeMode.light;
-      }
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -91,8 +95,8 @@ class _WanderlyAppState extends State<WanderlyApp> with WidgetsBindingObserver {
           brightness: Brightness.dark,
         ),
       ),
-      themeMode: _themeMode,
-      home: StartScreen(onToggleTheme: _toggleTheme),
+      themeMode: context.watch<ThemeController>().mode,
+      home: const StartScreen(),
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:wanderlyapp/state/favorites_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -94,8 +95,10 @@ void main() {
       await back();
       await tester.runAsync(() async {
         final vm = DestinationsViewModel();
-        await vm.loadFavorites();
-        expect(vm.favoriteNames, isNotEmpty);
+        final favorites = FavoritesCubit();
+        await favorites.load();
+        expect(favorites.state, isNotEmpty);
+        await favorites.close();
         await vm.loadCachedDestinations();
         expect(vm.destinations.length, greaterThan(100));
         vm.dispose();

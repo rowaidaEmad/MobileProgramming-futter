@@ -1,3 +1,5 @@
+import 'package:provider/provider.dart';
+import '../state/theme_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -6,9 +8,7 @@ import '../services/auth_navigation.dart';
 
 // Lab 2 Start Screen
 class StartScreen extends StatelessWidget {
-  final VoidCallback onToggleTheme;
-
-  const StartScreen({super.key, required this.onToggleTheme});
+  const StartScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +63,7 @@ class StartScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               TextButton(
-                onPressed: onToggleTheme,
+                onPressed: () => context.read<ThemeController>().toggle(),
                 child: const Text(
                   'Toggle theme',
                   style: TextStyle(color: Colors.white),

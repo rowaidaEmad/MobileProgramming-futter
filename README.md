@@ -1,8 +1,13 @@
-# Wanderly - CSE431 lab sheets 1-5
+# Wanderly - CSE431 labs 1–6 and 8
 
-The final app combines all required tasks, with **only Sheet 5's bonus** (buddy chat and its live-status extra). Sheet 4's SharedPreferencesWithCache bonus is intentionally excluded; favorites use SharedPreferencesAsync.
+## Lab 6 and Lab 8 walkthrough
 
-The code follows the supplied teaching examples: StatefulWidget / StatelessWidget, setState, TextEditingController + Form validators, Navigator with MaterialPageRoute, Dio + factory fromJson, map-based SQLite records, ChangeNotifier + ListenableBuilder, and Firebase streams. No extra state-management framework is used.
+- On Start, tap **Toggle theme**. After signing in, open **My Profile** from the destinations toolbar. The **Dark mode** switch shares the same ThemeController through Provider.
+- From Profile, open **Sensor Lab**. Set the phone face up on a level surface and tap **Calibrate Sensors**. The app averages 50 samples and saves the offsets locally. Return to the directory to use the updated calibration.
+- Shake the phone while viewing destinations to get a suggestion. **Shake again** dismisses the dialog so you can shake for another suggestion. Saving an existing favorite keeps it saved. Hearts, suggestions and the Bucket List share FavoritesCubit and the original favorite_destinations preference key.
+- Open **Cafes Near You** from the directory. For an emulator check, set latitude 30.04697 and longitude 31.23824, grant precise location, and refresh. Café Riche should be first with **Check In** enabled. Approximate location or a distance over 100 m disables check-in.
+
+Cairo coordinates from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [El Fishawy](https://mapcarta.com/N6807931386), [Café Riche](https://mapcarta.com/N1262216203) and [Groppi Garden](https://mapcarta.com/ar/W1559977522).
 
 ## Run on this computer
 
@@ -64,7 +69,7 @@ Stop the current Flutter run before starting another. `lab1/lab1.dart` contains 
 | 1 | SDK/environment and counter; Dart variables, enum, runes, constants, multiline string, Set/Map, loops, functions | `environment-check.txt`, `lib/lab1_counter.dart`, `lab1/lab1.dart` |
 | 2 | Start, theme toggle, sample destinations and push/back navigation | `lib/lab2_main.dart`; final theme and Start in `lib/main.dart`, `lib/screens/start_screen.dart` |
 | 3 | Four controllers/dispose, reusable validators, validated navigation, Welcome, Destination.fromJson, Dio fetch, safe flag loading | `lib/screens/sign_up_screen.dart`, `welcome_screen.dart`, `lib/utils/validators.dart`, `lib/models/destination.dart`, `lib/destinations_view_model.dart`, `lib/widgets/flag_image.dart` |
-| 4 | Favorite Set, SharedPreferencesAsync save/load, Bucket List, SQLite cache/map conversion, MVVM | `lib/destinations_view_model.dart`, `lib/db_helper.dart`, `lib/screens/bucket_list_screen.dart`, `destinations_screen.dart` |
+| 4 | Favorite Set, SharedPreferencesWithCache via FavoritesCubit, Bucket List, SQLite cache/map conversion, MVVM | `lib/destinations_view_model.dart`, `lib/db_helper.dart`, `lib/screens/bucket_list_screen.dart`, `destinations_screen.dart` |
 | 5 | Firebase initialization, email/password authentication, profile write/live read, lifecycle presence/onDisconnect, buddies, security rules | `lib/firebase_options.dart`, `lib/services/auth_navigation.dart`, `presence_service.dart`, `lib/screens/auth_screen.dart`, `profile_screen.dart`, `buddies_screen.dart`, `lib/widgets/presence_status.dart`, `lib/data/last_seen.dart`, `firestore.rules`, `database.rules.json` |
 | 5 bonus | Sorted chat id, latest 50 messages, aligned bubbles, validated sends, offline queue, private rules, live peer status | `lib/data/chat_id.dart`, `lib/screens/chat_screen.dart`, `firestore.rules` |
 
